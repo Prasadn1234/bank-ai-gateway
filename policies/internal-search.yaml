@@ -1,0 +1,25 @@
+# Low-risk internal use case: may use an external frontier model through a private endpoint.
+use_case: internal-search
+version: 3
+enabled: true
+owner: workplace-ai
+risk_tier: low
+allowed_workloads: [intranet-assistant]
+user_entitlement: employee
+data_class: internal
+region: any
+models:
+  primary: frontier-external
+  fallback: [mistral-large-selfhosted]
+timeouts: { per_attempt_s: 4.0, deadline_s: 10.0 }
+pii: { mode: tokenize, reidentify_scope: "pii:view" }
+guardrails:
+  input: [pii, injection_prompt, injection_retrieved]
+  output: [safety, pii_leak]
+  on_error: fail_closed
+denied_topics: []
+output_stamp: ""
+budget: { monthly_usd: 500, per_request_max_tokens: 4000 }
+rate_limit: { requests_per_minute: 120 }
+cache: allowed
+audit: { full_payload: false, retention: 1y }

@@ -1,0 +1,25 @@
+# High-risk credit use case: confidential data, self-hosted in-region models only.
+use_case: credit-memo-drafting
+version: 7
+enabled: true
+owner: retail-credit-platform
+risk_tier: high
+allowed_workloads: [credit-memo-svc]
+user_entitlement: credit-analyst
+data_class: confidential
+region: in-mumbai
+models:
+  primary: llama-70b-selfhosted
+  fallback: [mistral-large-selfhosted]
+timeouts: { per_attempt_s: 2.0, deadline_s: 8.0 }
+pii: { mode: tokenize, reidentify_scope: "pii:view" }
+guardrails:
+  input: [pii, injection_prompt, injection_retrieved, topic]
+  output: [safety, pii_leak, citations_required, numeric_grounding]
+  on_error: fail_closed
+denied_topics: [investment advice, crypto, lottery]
+output_stamp: "AI-generated draft. Human review required before use in a credit decision."
+budget: { monthly_usd: 4000, per_request_max_tokens: 8000 }
+rate_limit: { requests_per_minute: 60 }
+cache: disabled
+audit: { full_payload: true, retention: 8y }
