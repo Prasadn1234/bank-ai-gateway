@@ -80,3 +80,7 @@ tests/                 21 tests, one per control
 - **Models:** real endpoints (vLLM in-region, Bedrock/Vertex/Azure private endpoints) behind `ModelEndpoint.complete`.
 
 Sample data and names are illustrative.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
